@@ -214,8 +214,10 @@ pub struct APICountRequest {
     /// Filter pageviews (e.g. "ip" to ignore listed IPs).
     #[builder(default, setter(strip_option))]
     pub filter: Option<Vec<String>>,
+
     /// List of pageview hits to record.
     pub hits: Vec<APICountRequestHit>,
+
     /// Skip recording sessions if IP/UA is missing.
     #[builder(default)]
     pub no_sessions: bool,
@@ -259,9 +261,9 @@ pub struct APICountRequestHit {
     #[builder(default, setter(into, strip_option))]
     pub session: Option<String>,
 
-    /// Screen width (first element).
+    /// Screen width.
     #[builder(default, setter(strip_option))]
-    pub size: Option<Vec<f64>>,
+    pub size: Option<f64>,
 
     #[builder(default, setter(into, strip_option))]
     pub title: Option<String>,
