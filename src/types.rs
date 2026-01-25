@@ -1,4 +1,4 @@
-use chrono::{DateTime, NaiveDate, Utc};
+use jiff::civil::{Date, DateTime};
 use serde::{Deserialize, Serialize};
 
 /// Goatcounter.APIToken
@@ -44,7 +44,7 @@ pub struct HitList {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HitListStat {
     pub daily: Option<i64>,
-    pub day: Option<NaiveDate>,
+    pub day: Option<Date>,
     pub hourly: Option<Vec<i64>>,
 }
 
@@ -70,17 +70,17 @@ pub struct Path {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Site {
     pub cname: Option<String>,
-    pub cname_setup_at: Option<DateTime<Utc>>,
+    pub cname_setup_at: Option<DateTime>,
     pub code: Option<String>,
-    pub created_at: Option<DateTime<Utc>>,
-    pub first_hit_at: Option<DateTime<Utc>>,
+    pub created_at: Option<DateTime>,
+    pub first_hit_at: Option<DateTime>,
     pub id: Option<i64>,
     pub link_domain: Option<String>,
     pub parent: Option<i64>,
     pub received_data: Option<bool>,
     pub setttings: Option<SiteSettings>,
     pub state: Option<String>,
-    pub updated_at: Option<DateTime<Utc>>,
+    pub updated_at: Option<DateTime>,
     pub user_defaults: Option<UserSettings>,
 }
 
@@ -102,18 +102,18 @@ pub struct SiteSettings {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct User {
     pub access: Option<serde_json::Value>,
-    pub created_at: Option<DateTime<Utc>>,
+    pub created_at: Option<DateTime>,
     pub email: Option<String>,
     pub email_verified: Option<bool>,
     pub id: Option<i64>,
-    pub last_report_at: Option<DateTime<Utc>>,
-    pub login_at: Option<DateTime<Utc>>,
-    pub open_at: Option<DateTime<Utc>>,
-    pub reset_at: Option<DateTime<Utc>>,
+    pub last_report_at: Option<DateTime>,
+    pub login_at: Option<DateTime>,
+    pub open_at: Option<DateTime>,
+    pub reset_at: Option<DateTime>,
     pub settings: Option<UserSettings>,
     pub site: Option<i64>,
     pub totp_enabled: Option<bool>,
-    pub updated_at: Option<DateTime<Utc>>,
+    pub updated_at: Option<DateTime>,
 }
 
 /// Goatcounter.UserAccess
@@ -126,7 +126,7 @@ pub struct UserSettings {
     pub date_format: Option<String>,
     pub email_reports: Option<i64>,
     pub fewer_numbers: Option<bool>,
-    pub fewer_numbers_lock_until: Option<DateTime<Utc>>,
+    pub fewer_numbers_lock_until: Option<DateTime>,
     pub language: Option<String>,
     pub number_format: Option<String>,
     pub sunday_starts_week: Option<bool>,
@@ -162,7 +162,7 @@ pub struct APICountRequest {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct APICountRequestHit {
     pub bot: Option<i64>,
-    pub created_at: Option<DateTime<Utc>>,
+    pub created_at: Option<DateTime>,
     pub event: Option<bool>,
     pub ip: Option<String>,
     pub location: Option<String>,
@@ -273,9 +273,9 @@ pub struct Zone {
 /// V2.Export
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Export {
-    pub created_at: Option<DateTime<Utc>>,
+    pub created_at: Option<DateTime>,
     pub error: Option<String>,
-    pub finished_at: Option<DateTime<Utc>>,
+    pub finished_at: Option<DateTime>,
     pub hash: Option<String>,
     pub id: Option<i64>,
     pub last_hit_id: Option<i64>,
