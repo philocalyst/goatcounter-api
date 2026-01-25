@@ -254,7 +254,7 @@ pub struct ApiCountTotalResponse {
 }
 
 /// Error response from the API.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ApiError {
     /// Single error message.
     pub error: Option<String>,
@@ -263,10 +263,9 @@ pub struct ApiError {
 }
 
 /// Request to start a background CSV export.
-#[derive(Debug, Clone, Serialize, Deserialize, TypedBuilder)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ApiExportRequest {
     /// Only export hits with an ID greater than this.
-    #[builder(default, setter(strip_option))]
     pub start_from_hit_id: Option<i64>,
 }
 
