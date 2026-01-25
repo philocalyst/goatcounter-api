@@ -2,7 +2,30 @@ use jiff::civil::{Date, DateTime};
 use serde::{Deserialize, Serialize};
 use typed_builder::TypedBuilder;
 
-/// Goatcounter.APIToken
+use reqwest::header::{AUTHORIZATION, CONTENT_TYPE, HeaderMap, HeaderValue};
+
+pub struct GoatCounterClient {
+    client: reqwest::Client,
+    base_url: String,
+}
+
+impl GoatCounterClient {
+    pub fn new(site_code: &str, token: &str) -> Self {
+        let mut headers = HeaderMap::new();
+        let auth_val = format!("Bearer {}", token);
+        headers.insert(AUTHORIZATION, HeaderValue::from_str(&auth_val).unwrap());
+        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
+
+        Self {
+            client: reqwest::Client::builder()
+                .default_headers(headers)
+                .build()
+                .unwrap(),
+            base_url: format!("https://{}.goatcounter.com/api/v0", site_code),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct APIToken {
     pub name: Option<String>,
@@ -16,13 +39,16 @@ pub enum RefScheme {
     /// HTTP Referrer header.
     #[serde(rename = "h")]
     HttpHeader,
+
     /// Generated; e.g., Google domains (google.com, google.nl)
     /// grouped as "Google".
     #[serde(rename = "g")]
     Generated,
+
     /// Campaign (via query parameter).
     #[serde(rename = "c")]
     Campaign,
+
     /// Other sources.
     #[serde(rename = "o")]
     Other,
@@ -258,6 +284,7 @@ pub struct ApiCountTotalResponse {
 pub struct ApiError {
     /// Single error message.
     pub error: Option<String>,
+
     /// Field-specific error map.
     pub errors: Option<serde_json::Value>,
 }
